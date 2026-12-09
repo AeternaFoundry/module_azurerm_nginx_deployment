@@ -50,6 +50,16 @@ resource "azurerm_nginx_deployment" "nginx_deployments" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "web_application_firewall" {
     for_each = each.value.web_application_firewall != null ? [each.value.web_application_firewall] : []
     content {
